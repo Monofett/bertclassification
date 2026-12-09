@@ -1,0 +1,64 @@
+---------
+CRISP-DM
+---------
+
+
+BUSINESS UNDERSTANDING 
+
+Creating a system to visulize customer query text data using BERT classification. This system will allow for 
+improved routing, response time and overall customer experience.
+
+An example of this will be the ability to reduce manual triage in customer support requests.
+
+
+DATA UNDERSTANDING
+
+The dataset, Banking77 as the name suggests, has 77 banking intent classes of labeled customer queries. 
+With this data, we will be able to: 
+
+- Deconstruct class distribution and expose imbalences. 
+- Compare text lengths across different intent classes 
+
+
+DATA PREPERATION 
+
+Making the data uniform will be crutial to understand data and achieve project goals. 
+This is done by: 
+
+- Normalize/Padding/truncating text
+- Tokenizing data using a tokenizer compatible with the selected transformer. 
+
+
+MODELING 
+
+For this project, a finetuned transformer-based model is required. It's contexual understanding and 
+perfomance will yeild optimal results. 
+
+
+Base - Multi-Layer-Perceptron/MLP
+Advanced - Finetuned RoBERTa with LoRA 
+
+
+
+EVALUATION
+
+The main evaluation metric will be the Macro F1 Score in addition to overall accuracy, precision and recall. 
+These metrics will be tracked across both the base and advanced models for comparison.
+
+
+
+DEPLOYMENT
+
+Before and during deployment, the system needs to undergo final checks and verification. 
+
+In accordance with AI ethics, data security and privacy of any user/customer queries must be maintained. 
+This will be done by redacting sensitive personally indentifiable information (PII).
+
+The inference pipeline: 
+Customer Query > Redact PII > Predict Banking Intent
+
+Finally, the system must be monitored. Using live performance to catch potential data drift and source 
+data for retraining. 
+
+
+
